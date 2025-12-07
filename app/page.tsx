@@ -1,6 +1,46 @@
+"use client"
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import io from "socket.io-client";
+
+type IOSocket = ReturnType<typeof io>;
 
 export default function Home() {
+  const [socket, setSocket] = useState<IOSocket | null>(null);
+  const [messages, setMessages] = useState<string[]>([]);
+
+  useEffect(() => {
+    // Start the websocket server
+    fetch("/api/socket");
+
+    const socket: IOSocket = io({
+      path: "/api/socket"
+    });
+
+    setSocket(socket);
+
+    socket.on("connect", () => {
+      console.log("Connected:", socket.id);
+    });
+
+    socket.on("message", (message: string) => {
+      setMessages((prev) => [...prev, message]);
+    });
+
+    return () => {
+      socket.disconnect();
+    }
+  }, []);
+
+  function sendMessage() {
+    if(socket) {
+      socket.emit("message", "Hello from homepage");
+    }
+  }
+
+  sendMessage();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
