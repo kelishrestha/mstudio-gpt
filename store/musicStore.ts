@@ -18,7 +18,7 @@ export interface AudioGeneration {
   prompt: string;
   status: GenerationStatus;
   progress?: number;
-  user_id?: string | null;
+  user_id?: string;
   audio_files?: AudioFile[] | [];
 }
 

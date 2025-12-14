@@ -19,9 +19,9 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 
   const responseData = {
     id: id,
-    name: "John Doe",
-    username: "@johndoe",
-    used_credits: 400,
+    name: "Music GRP",
+    username: "@music-grp",
+    used_credits: 500,
     total_credits: 500,
     music_generations: []
   }
