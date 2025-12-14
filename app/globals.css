@@ -167,4 +167,20 @@
     border: none;
     outline: none;
   }
+
+  &:disabled {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    fill: transparent;
+    background-image: none;
+  }
+
+  &:read-only {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    fill: transparent;
+    background-image: none;
+  }
 }

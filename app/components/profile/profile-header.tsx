@@ -9,6 +9,7 @@ import MusicGenerationsList from "../../../components/music-list/music-generatio
 import { useAudioGenerationStore } from "@/store/musicStore"
 import { useUserStore } from "@/store/userStore";
 import IconButton from "@/components/user/icon-button";
+import InsuficientCredits from "./insufficient_credits";
 
 export function ProfileHeader() {
   const generations = useAudioGenerationStore((state) => state.generations);
@@ -44,7 +45,7 @@ export function ProfileHeader() {
             <Box as="div" className="border rounded-md bg-zinc-800 border-zinc-800 mb-4 text-sm">
               <Flex direction="row" justify="between" className="m-3 px-1">
                 <Text className="text-gray-200 font-semibold flex gap-1" align="center">
-                  { user?.used_credits }/{ user?.total_credits } credits
+                  { user?.remaining_credits }/{ user?.total_credits } credits
                   <Tooltip content="Your credits are used based on the creation of songs" className="z-50" side="bottom">
                     <Info className="text-zinc-400 h-4 w-4 cursor-pointer" />
                   </Tooltip>
@@ -59,6 +60,7 @@ export function ProfileHeader() {
             </Box>
             {/* Credits stats ends */}
             <hr className="border-zinc-800" />
+            <InsuficientCredits credits={user?.remaining_credits || 0} />
             {/* Generated music list */}
             <MusicGenerationsList list={generations} placement="popup" />
             {/* Generated music list ends */}

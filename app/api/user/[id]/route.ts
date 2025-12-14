@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * Example:
  *   GET /api/user/123
- *   -> { id: "123", name: "John Doe", username: "@johndoe", used_credits: 400, total_credits: 500, music_generations: [] }
+ *   -> { id: "123", name: "John Doe", username: "@johndoe", remaining_credits: 400, total_credits: 500, music_generations: [] }
  *
  * @param request - Next.js NextRequest containing the incoming request.
  * @param params - Dynamic route parameters containing the user id.
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     id: id,
     name: "Music GRP",
     username: "@music-grp",
-    used_credits: 500,
+    remaining_credits: 500,
     total_credits: 500,
     music_generations: []
   }

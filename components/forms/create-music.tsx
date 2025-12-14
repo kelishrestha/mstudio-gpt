@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 export default function CreateMusic() {
   const [isLoading, setIsLoading] = useState(false);
   const addGeneration = useAudioGenerationStore((state) => state.addGeneration);
+  const user = useUserStore((state) => state.user);
   const currentUserId = useUserStore((state) => state.current_user_id);
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -25,6 +26,13 @@ export default function CreateMusic() {
     const songDescription = (formData.get("song_description") as string) || "";
 
     if (!songDescription.trim()) return;
+    if(user && user?.remaining_credits <= 0){
+      console.log("User is out of credits")
+      alert("User is out of credits");
+      evt.currentTarget.reset();
+      setIsLoading(false);
+      return;
+    }
 
     setIsLoading(true);
 
@@ -43,7 +51,9 @@ export default function CreateMusic() {
       socket.emit("generate-audio", { tempId, songDescription, currentUserId });
       evt.currentTarget.reset();
     } finally {
-      setIsLoading(false);
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 3000);
     }
   };
 
@@ -113,6 +123,7 @@ export default function CreateMusic() {
                     variant="outline"
                     size="icon"
                     className="rounded-full group-disabled:bg-gray-400"
+                    disabled={isLoading}
                   >
                     {isLoading ? <LoaderCircle className="animate-spin" /> : <ArrowRight />}
                   </Button>

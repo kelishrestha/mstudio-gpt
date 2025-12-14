@@ -6,7 +6,6 @@ import MusicGenerationsList from "./music-generations-list";
 
 export default function RecentGenerations() {
   const generations = useAudioGenerationStore((state) => state.generations);
-  // const user = useUserStore((state) => state.user);
 
   return (
     <Section className="flex justify-center my-12 md:my-24 lg:my-52">
