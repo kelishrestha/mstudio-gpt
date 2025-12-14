@@ -23,7 +23,7 @@ export const useUserStore = create<UserState>((set) => ({
   user: null,
   current_user_id: null,
   setUser: (user) => set({ user }),
-  setUserGenerations: (generations: AudioGeneration) => set((state) => ({ user: { ...state.user!, music_generations: [generations] } })),
+  setUserGenerations: (generations: AudioGeneration) => set((state) => ({ user: { ...state.user!, music_generations: [...state.user!.music_generations, generations] } })),
   setCurrentUserId: (id: string) => set({ current_user_id: id }),
   clearUser: () => set({ user: null, current_user_id: null})
 }));

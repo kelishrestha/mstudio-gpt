@@ -1,11 +1,46 @@
-import { isAudioCompleted, isAudioGenerating } from "@/lib/utils";
+import { isAudioCompleted, isAudioFailed, isAudioGenerating } from "@/lib/utils";
 import { AudioGeneration } from "@/store/musicStore";
-import { Box, Flex, Grid, Text } from "@radix-ui/themes";
-import { Ellipsis, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Box, Flex, Grid, Skeleton, Text } from "@radix-ui/themes";
+import { Ellipsis, Frown, ThumbsDown, ThumbsUp } from "lucide-react";
 import NotificationDot from "../notifications/notification-dot";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import Image from "next/image";
+
+const SkeletonGeneration = () => {
+  return (
+    <Grid columns="64px 1fr" align="center" className="p-2" gap="4" key="skeleton-grid">
+      <Skeleton width="64px" height="64px" />
+      <Flex direction="column" gap="3">
+        <Skeleton width="120px" height="15px" />
+        <Skeleton width="220px" height="15px" />
+      </Flex>
+    </Grid>
+  )
+}
+
+const FailedAudioDetail = ({ gridWidth, placement = 'default' }: { gridWidth: string, placement?: string}) => {
+  if (placement=== 'default'){
+    return <SkeletonGeneration />
+  };
+
+  return (
+    <Grid
+      columns={`${gridWidth} 1fr`}
+      align="center"
+      className="p-2 gap-4"
+    >
+      <Box width={gridWidth} height={gridWidth} className="bg-yellow-600 rounded-md relative content-center">
+        <Frown className="w-full" />
+      </Box>
+      <Flex>
+        <Text>
+          Your prompt does not seem to be valid. Please try again.
+        </Text>
+      </Flex>
+    </Grid>
+  )
+}
 
 export const AudioDetail = ({ item, placement = 'default'}: { item: AudioGeneration, placement?: string}) => {
   const itemStatus = item.status;
@@ -13,6 +48,12 @@ export const AudioDetail = ({ item, placement = 'default'}: { item: AudioGenerat
 
   if(placement === 'popup'){
     gridWidth = '32px';
+  }
+
+  if(isAudioFailed(itemStatus)){
+    return (
+      <FailedAudioDetail gridWidth={gridWidth} placement={placement} />
+    )
   }
 
   return (
@@ -30,6 +71,7 @@ export const AudioDetail = ({ item, placement = 'default'}: { item: AudioGenerat
                 src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?&auto=format&fit=crop&w=400&q=80"
                 fill
                 alt="Image"
+                className="rounded-lg"
               />
             </>
           )
@@ -41,13 +83,19 @@ export const AudioDetail = ({ item, placement = 'default'}: { item: AudioGenerat
               alt={item.prompt}
               style={{ objectFit: 'cover' }}
               fill
+              className="rounded-lg"
             />
+          )
+        }
+        {
+          isAudioFailed(itemStatus) && (
+            <Frown />
           )
         }
       </Box>
       <Flex justify="between">
         <Flex direction="column" gap="1">
-          <Text weight="bold" trim="start" className="truncate max-w-64">
+          <Text weight="bold" trim="start" className="truncate max-w-48">
             {item.name}
           </Text>
           {

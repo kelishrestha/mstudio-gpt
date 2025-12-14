@@ -13,7 +13,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { song_description: songDescription } = body;
+    const { song_description: songDescription, user_id: userId } = body;
 
     if (!songDescription) {
       return NextResponse.json({ error: "song_description is required" }, { status: 400 });
@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
       name: `${songDescription.substring(0, 20)}`,
       status: 'completed',
       progress: 100,
+      user_id: userId,
       audio_files: [
         {
           id: crypto.randomUUID(),

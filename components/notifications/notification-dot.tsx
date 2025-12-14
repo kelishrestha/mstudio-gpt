@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function NotificationDot() {
   return (
-    <div className="absolute top-0 -left-1">
+    <div className="absolute top-0 -left-1 z-20">
       <motion.span
         className="relative flex h-3 w-3"
         animate={{ scale: [1, 1.6, 1] }}

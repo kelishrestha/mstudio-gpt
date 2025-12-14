@@ -124,11 +124,15 @@ app.prepare().then(() => {
               });
 
               try {
-                const base =
-                  process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+                const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+                if(songDescription.includes('invalid')){
+                  throw new Error('Invalid song description');
+                }
+
                 const res = await fetch(`${base}/api/music/create`, {
                   method: "POST",
-                  body: JSON.stringify({ song_description: songDescription }),
+                  body: JSON.stringify({ song_description: songDescription, user_id: currentUserId }),
                   headers: { "Content-Type": "application/json" },
                 });
 
@@ -175,8 +179,8 @@ app.prepare().then(() => {
                 if (isFinalized(tempId)) return;
                 safeEmit("GENERATION_FAILED", {
                   tempId,
-                  name: data.name,
-                  prompt: data.prompt,
+                  name: songDescription,
+                  prompt: songDescription,
                   status: "failed",
                   progress: 0,
                   currentUserId,

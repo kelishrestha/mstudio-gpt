@@ -6,6 +6,7 @@ import { isAudioCompleted, isAudioGenerating } from "@/lib/utils";
 import { socket } from "@/socket";
 import { AudioGeneration, useAudioGenerationStore } from "@/store/musicStore";
 import { useUserStore } from "@/store/userStore";
+import { Section } from "@radix-ui/themes";
 import { useEffect, useState } from "react";
 
 type GenerationResponse = {
@@ -73,9 +74,9 @@ export default function Home() {
   }, [updateGeneration, setUserGenerations]);
 
   return (
-    <>
+    <Section>
       <CreateMusic />
       <RecentGenerations />
-    </>
+    </Section>
   );
 }

@@ -78,7 +78,7 @@ export default function CreateMusic() {
         />
 
         <Box as="div"
-          className="p-3 relative z-10 min-w-[700px] bg-zinc-800 shadow-xl rounded-4xl"
+          className="p-3 relative z-10 w-full min-w-2xl max-w-3xl bg-zinc-800 shadow-xl rounded-4xl"
         >
           <form onSubmit={handleSubmit}>
             <fieldset disabled={isLoading} className="group">
