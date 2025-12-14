@@ -154,9 +154,7 @@ app.prepare().then(() => {
                     generations.push(data);
                   }
                   await writeFile(filePath, JSON.stringify(generations, null, 2));
-                  console.log(
-                    "Successfully wrote new generation to generations.json"
-                  );
+                  console.log("Successfully wrote new generation to generations.json");
                 } catch (fileError) {
                   console.error("Error persisting generation:", fileError);
                 }
